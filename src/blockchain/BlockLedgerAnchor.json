@@ -1,0 +1,137 @@
+{
+  "contractName": "BlockLedgerAnchor",
+  "compilerVersion": "0.8.30+commit.73712a01.Emscripten.clang",
+  "abi": [
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint64",
+          "name": "index",
+          "type": "uint64"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "appHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "previousAppHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "transactionCount",
+          "type": "uint32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "anchoredBy",
+          "type": "address"
+        }
+      ],
+      "name": "BlockAnchored",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "appHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "previousAppHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "transactionCount",
+          "type": "uint32"
+        }
+      ],
+      "name": "anchorBlock",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "anchorCount",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "appHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getAnchor",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "anchored",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint64",
+          "name": "index",
+          "type": "uint64"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "previousAppHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "transactionCount",
+          "type": "uint32"
+        },
+        {
+          "internalType": "address",
+          "name": "anchoredBy",
+          "type": "address"
+        },
+        {
+          "internalType": "uint64",
+          "name": "anchoredAt",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lastAppHash",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600e575f5ffd5b5061057c8061001c5f395ff3fe608060405234801561000f575f5ffd5b506004361061004a575f3560e01c8063339f5ae31461004e57806334f96c8c14610063578063363a1382146100925780637feb51d9146100a9575b5f5ffd5b61006161005c3660046104bb565b61017b565b005b5f54610075906001600160401b031681565b6040516001600160401b0390911681526020015b60405180910390f35b61009b60015481565b604051908152602001610089565b6101336100b73660046104f9565b5f90815260026020818152604092839020835160a08101855281546001600160401b039081168083526001840154948301859052929094015463ffffffff811695820186905264010000000081046001600160a01b031660608301819052600160c01b9091049094166080909101819052801515959194929391565b6040805196151587526001600160401b03958616602088015286019390935263ffffffff90911660608501526001600160a01b031660808401521660a082015260c001610089565b826101be5760405162461bcd60e51b815260206004820152600e60248201526d08adae0e8f240c2e0e040d0c2e6d60931b60448201526064015b60405180910390fd5b600154830361020f5760405162461bcd60e51b815260206004820152601760248201527f416c726561647920746865206c6174657374206861736800000000000000000060448201526064016101b5565b60015482146102595760405162461bcd60e51b81526020600482015260166024820152750a0e4caecd2deeae640d0c2e6d040dad2e6dac2e8c6d60531b60448201526064016101b5565b5f8163ffffffff161161029c5760405162461bcd60e51b815260206004820152600b60248201526a456d70747920626c6f636b60a81b60448201526064016101b5565b5f8381526002602081905260409091200154600160c01b90046001600160401b0316156103035760405162461bcd60e51b815260206004820152601560248201527412185cda08185b1c9958591e48185b98da1bdc9959605a1b60448201526064016101b5565b5f80548190819061031c906001600160401b0316610510565b91906101000a8154816001600160401b0302191690836001600160401b03160217905590506040518060a00160405280826001600160401b031681526020018481526020018363ffffffff168152602001336001600160a01b03168152602001426001600160401b031681525060025f8681526020019081526020015f205f820151815f015f6101000a8154816001600160401b0302191690836001600160401b03160217905550602082015181600101556040820151816002015f6101000a81548163ffffffff021916908363ffffffff16021790555060608201518160020160046101000a8154816001600160a01b0302191690836001600160a01b0316021790555060808201518160020160186101000a8154816001600160401b0302191690836001600160401b0316021790555090505083600181905550336001600160a01b031684826001600160401b03167fa16fd6a1235be6a642c67348cdf71d96c3a52f5492b25818c239bd23091dc36686866040516104ad92919091825263ffffffff16602082015260400190565b60405180910390a450505050565b5f5f5f606084860312156104cd575f5ffd5b8335925060208401359150604084013563ffffffff811681146104ee575f5ffd5b809150509250925092565b5f60208284031215610509575f5ffd5b5035919050565b5f6001600160401b0382166001600160401b03810361053d57634e487b7160e01b5f52601160045260245ffd5b6001019291505056fea2646970667358221220b903ef4ded0453800beb7975667bd4373b9d920e860c14317b79b309158ed9bb64736f6c634300081e0033"
+}

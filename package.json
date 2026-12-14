@@ -1,0 +1,33 @@
+{
+  "name": "blockledger-pro",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "npm run compile:contract",
+    "dev": "concurrently \"npm:server\" \"npm:client\"",
+    "server": "node server/index.js",
+    "client": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "prebuild": "npm run compile:contract",
+    "compile:contract": "node scripts/compile-contract.js",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.17.0",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "solc": "^0.8.30",
+    "vite": "^5.4.11"
+  },
+  "overrides": {
+    "ws": "^8.23.2"
+  }
+}
